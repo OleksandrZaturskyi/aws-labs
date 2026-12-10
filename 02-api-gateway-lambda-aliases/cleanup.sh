@@ -3,7 +3,7 @@
 set -u
 
 FUNCTION=lab-api
-API=lab-api
+API=aws-lab-1
 ROLE=lab-api-role
 
 API_ID=$(aws apigateway get-rest-apis --query "items[?name=='$API'].id" --output text)

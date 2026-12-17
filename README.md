@@ -8,6 +8,7 @@ Each folder is one lab: what I wanted to check, how I set it up, and what I actu
 | 01 | [Lambda async retries](01-lambda-async-retries/) | invocation types, retries, on-failure destination, reserved concurrency |
 | 02 | [API Gateway + Lambda aliases](02-api-gateway-lambda-aliases/) | proxy integration, 502 / 504 / 500, execution role, versions, aliases, stage variables, weighted alias |
 | 03 | [IAM: assume a narrow role](03-iam-assume-role/) | trust vs permissions policy, implicit and explicit deny, CLI `source_profile`, role chaining |
+| 05 | [Secrets Manager vs Parameter Store](05-secrets-manager-vs-parameter-store/) | SecureString and KMS, AWS managed key policies (`kms:ViaService`), identity- vs resource-based deny, secret deletion and recovery window |
 
 See [cheatsheets.md](cheatsheets.md) for the reading list.
 

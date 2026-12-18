@@ -1,0 +1,4 @@
+{
+  "deadLetterTargetArn": "arn:aws:sqs:eu-north-1:<account-id>:lab-orders-dlq",
+  "maxReceiveCount": "3"
+}

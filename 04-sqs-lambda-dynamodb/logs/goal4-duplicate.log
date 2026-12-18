@@ -1,0 +1,12 @@
+# Goal 4, 18.12.2026 (UTC). c-1 sent again while it is already in the table; handler-idempotent.mjs deployed at 13:24:14.
+# receiptHandle cut off and replaced with <redacted>.
+
+# aws logs tail /aws/lambda/worker --since 30m --format short | grep 40b90931 | cut -c1-200
+2026-12-18T13:24:31 START RequestId: 40b90931-b21e-5ba3-b4da-6aae8423eb88 Version: $LATEST
+2026-12-18T13:24:31 2026-12-18T13:24:31.781Z    40b90931-b21e-5ba3-b4da-6aae8423eb88    INFO    {"Records":[{"messageId":"4c4ed2b5-5c8e-4c8d-948a-7e3718f762a7","receiptHandle":"<redacted>
+2026-12-18T13:24:32 2026-12-18T13:24:32.506Z    40b90931-b21e-5ba3-b4da-6aae8423eb88    INFO    duplicate 4c4ed2b5-5c8e-4c8d-948a-7e3718f762a7
+2026-12-18T13:24:32 END RequestId: 40b90931-b21e-5ba3-b4da-6aae8423eb88
+2026-12-18T13:24:32 REPORT RequestId: 40b90931-b21e-5ba3-b4da-6aae8423eb88    Duration: 785.24 ms    Billed Duration: 1085 ms    Memory Size: 128 MB    Max Memory Used: 106 MB    Init Duration: 299.72 ms
+
+# aws dynamodb scan --table-name lab-orders --query 'Items[].orderId.S'  (after c-1 and d-1)
+["d-1","b-1","o-2","b-4","c-5","o-1","b-5","b-2","c-1","c-4","c-2"]

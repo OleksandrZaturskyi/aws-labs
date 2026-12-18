@@ -1,0 +1,13 @@
+# Goal 3, 18.12.2026 (UTC times). receiptHandle, SenderId and account ID replaced with <redacted> / <account-id>.
+
+# aws logs tail /aws/lambda/worker --since 10m --filter-pattern '"b-1"'
+2026-12-18T12:48:08.413Z 07009ffc-7e80-5854-8331-fc635347b583 INFO {"Records":[{"messageId":"6462e28d-5c14-463c-882a-c12bb3ed310c","receiptHandle":"<redacted>","body":"{\"orderId\":\"b-1\"}","attributes":{"ApproximateReceiveCount":"1","SentTimestamp":"1797598061784","SenderId":"<redacted>","ApproximateFirstReceiveTimestamp":"1797598087937"},"messageAttributes":{},"md5OfBody":"53d3bb2c71584c080eaea9705aeec0f6","eventSource":"aws:sqs","eventSourceARN":"arn:aws:sqs:eu-north-1:<account-id>:lab-orders","awsRegion":"eu-north-1"},{"messageId":"6568b6c6-4d46-4d3c-b2c9-00d9424aadec","receiptHandle":"<redacted>","body":"{\"orderId\":\"b-2\"}","attributes":{"ApproximateReceiveCount":"1","SentTimestamp":"1797598061791","SenderId":"<redacted>","ApproximateFirstReceiveTimestamp":"1797598087937"},"messageAttributes":{},"md5OfBody":"222e04fa504ad9fd7ee2b8cf892765a1","eventSource":"aws:sqs","eventSourceARN":"arn:aws:sqs:eu-north-1:<account-id>:lab-orders","awsRegion":"eu-north-1"}]}
+
+# aws logs tail ... --filter-pattern '"not-json"' --format short | grep -o 'orderId[^,]*' | sort | uniq -c
+   1 orderId\":\"b-4\"}"
+
+# aws logs tail ... --filter-pattern '"b-4"' --format short | cut -c1-120
+2026-12-18T12:48:08 2026-12-18T12:48:08.329Z    2068a9b8-9ba1-5a87-a201-ca27b6661457    INFO    {"Records":[{"messageId":"c78446b
+2026-12-18T12:48:37 2026-12-18T12:48:37.898Z    9ced1366-d3db-564c-97f8-70f9fe068b9b    INFO    {"Records":[{"messageId":"7a7f036
+
+# messageIds: c78446b... = not-json (m3), 7a7f036... = b-4 (m4)

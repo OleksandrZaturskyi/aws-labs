@@ -1,0 +1,19 @@
+# Goal 5, 18.12.2026 (UTC). handler-slow.mjs (sleeps 45 s), function timeout 60 s, queue visibility timeout 30 s (default).
+# update-function-configuration --timeout 60 accepted with no error (LastUpdateStatus InProgress); e-1 sent right after.
+# receiptHandle cut off by `cut`, account ID not present.
+
+# aws logs tail /aws/lambda/worker --since 5m --format short | grep -E 'START|e-1|duplicate|timed out|END|REPORT' | cut -c1-160
+2026-12-18T13:50:37 INIT_START Runtime Version: nodejs:26.mainline.v103
+2026-12-18T13:50:37 START RequestId: 9d4bb311-27f2-5e52-8562-d08e1b937f3c Version: $LATEST
+2026-12-18T13:50:38 2026-12-18T13:50:38.001Z    9d4bb311-27f2-5e52-8562-d08e1b937f3c    INFO    {"Records":[{"messageId":"8191b599-57eb-4409-b04e-156b707fdf27", ...
+2026-12-18T13:51:07 INIT_START Runtime Version: nodejs:26.mainline.v103
+2026-12-18T13:51:08 START RequestId: 08208e38-00c4-5fc1-b7a6-eda73cb370b2 Version: $LATEST
+2026-12-18T13:51:08 2026-12-18T13:51:08.109Z    08208e38-00c4-5fc1-b7a6-eda73cb370b2    INFO    {"Records":[{"messageId":"8191b599-57eb-4409-b04e-156b707fdf27", ...
+2026-12-18T13:51:23 END RequestId: 9d4bb311-27f2-5e52-8562-d08e1b937f3c
+2026-12-18T13:51:23 REPORT RequestId: 9d4bb311-27f2-5e52-8562-d08e1b937f3c    Duration: 45636.37 ms    Billed Duration: 45877 ms    Memory Size: 128 MB
+
+# Same command, --since 10m, a few minutes later:
+2026-12-18T13:51:53 2026-12-18T13:51:53.829Z    08208e38-00c4-5fc1-b7a6-eda73cb370b2    INFO    duplicate 8191b599-57eb-4409-b04e-156b707fdf27
+2026-12-18T13:51:53 END RequestId: 08208e38-00c4-5fc1-b7a6-eda73cb370b2
+2026-12-18T13:51:53 REPORT RequestId: 08208e38-00c4-5fc1-b7a6-eda73cb370b2    Duration: 45769.79 ms    Billed Duration: 46107 ms    Memory Size: 128 MB
+# No third invocation.

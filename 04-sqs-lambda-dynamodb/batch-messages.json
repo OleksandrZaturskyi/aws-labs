@@ -1,0 +1,7 @@
+[
+  { "Id": "m1", "MessageBody": "{\"orderId\":\"b-1\"}" },
+  { "Id": "m2", "MessageBody": "{\"orderId\":\"b-2\"}" },
+  { "Id": "m3", "MessageBody": "not-json" },
+  { "Id": "m4", "MessageBody": "{\"orderId\":\"b-4\"}" },
+  { "Id": "m5", "MessageBody": "{\"orderId\":\"b-5\"}" }
+]

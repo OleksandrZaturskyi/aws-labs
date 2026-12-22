@@ -1,0 +1,12 @@
+[
+  {
+    "Create": {
+      "IndexName": "status-postedAtPostingId",
+      "KeySchema": [
+        { "AttributeName": "status", "KeyType": "HASH" },
+        { "AttributeName": "postedAtPostingId", "KeyType": "RANGE" }
+      ],
+      "Projection": { "ProjectionType": "ALL" }
+    }
+  }
+]

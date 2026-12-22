@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "format": "prettier --write \"**/*.{js,mjs,json}\"",
-    "format:check": "prettier --check \"**/*.{js,mjs,json}\""
+    "format": "prettier --write \"**/*.{js,mjs,ts,json}\"",
+    "format:check": "prettier --check \"**/*.{js,mjs,ts,json}\""
   },
   "devDependencies": {
     "@aws-sdk/client-dynamodb": "3.1193.0",

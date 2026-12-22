@@ -1,0 +1,244 @@
+# Goal 3: index, query during backfilling, query, index size, cleanup
+# Raw output; IDs redacted, long descriptions cut. Times are UTC.
+
+# 2026-12-22T12:56:06
+$ ~/Projects/aws-labs/06-dynamodb-keys-and-indexes/goal-3/create-index.sh
+{
+    "TableDescription": {
+        "AttributeDefinitions": [
+            {
+                "AttributeName": "company",
+                "AttributeType": "S"
+            },
+            {
+                "AttributeName": "postedAtPostingId",
+                "AttributeType": "S"
+            },
+            {
+                "AttributeName": "status",
+                "AttributeType": "S"
+            }
+        ],
+        "TableName": "lab-postings",
+        "KeySchema": [
+            {
+                "AttributeName": "company",
+                "KeyType": "HASH"
+            },
+            {
+                "AttributeName": "postedAtPostingId",
+                "KeyType": "RANGE"
+            }
+        ],
+        "TableStatus": "UPDATING",
+        "CreationDateTime": "2026-12-22T13:58:56.780000+02:00",
+        "ProvisionedThroughput": {
+            "NumberOfDecreasesToday": 0,
+            "ReadCapacityUnits": 0,
+            "WriteCapacityUnits": 0
+        },
+        "TableSizeBytes": 0,
+        "ItemCount": 0,
+        "TableArn": "arn:aws:dynamodb:eu-north-1:<account-id>:table/lab-postings",
+        "TableId": "<table-id>",
+        "BillingModeSummary": {
+            "BillingMode": "PAY_PER_REQUEST",
+            "LastUpdateToPayPerRequestDateTime": "2026-12-22T13:58:56.780000+02:00"
+        },
+        "GlobalSecondaryIndexes": [
+            {
+                "IndexName": "status-postedAtPostingId",
+                "KeySchema": [
+                    {
+                        "AttributeName": "status",
+                        "KeyType": "HASH"
+                    },
+                    {
+                        "AttributeName": "postedAtPostingId",
+                        "KeyType": "RANGE"
+                    }
+                ],
+                "Projection": {
+                    "ProjectionType": "ALL"
+                },
+                "IndexStatus": "CREATING",
+                "Backfilling": false,
+                "ProvisionedThroughput": {
+                    "NumberOfDecreasesToday": 0,
+                    "ReadCapacityUnits": 0,
+                    "WriteCapacityUnits": 0
+                },
+                "IndexSizeBytes": 0,
+                "ItemCount": 0,
+                "IndexArn": "arn:aws:dynamodb:eu-north-1:<account-id>:table/lab-postings/index/status-postedAtPostingId"
+            }
+        ],
+        "DeletionProtectionEnabled": false,
+        "WarmThroughput": {
+            "ReadUnitsPerSecond": 12000,
+            "WriteUnitsPerSecond": 4000,
+            "Status": "ACTIVE"
+        }
+    }
+}
+
+# 2026-12-22T13:01:15
+$ ~/Projects/aws-labs/06-dynamodb-keys-and-indexes/goal-3/find-applied.ts
+~/Projects/aws-labs/node_modules/@aws-sdk/core/dist-cjs/submodules/protocols/index.js:79
+                throw this.decorateServiceException(Object.assign(new ErrorCtor({ name: errorName }), errorMetadata), dataObject);
+                                                                  ^
+
+ValidationException: Cannot read from backfilling global secondary index: status-postedAtPostingId
+    at ProtocolLib.getErrorSchemaOrThrowBaseException (~/Projects/aws-labs/node_modules/@aws-sdk/core/dist-cjs/submodules/protocols/index.js:79:67)
+    at AwsJson1_0Protocol.handleError (~/Projects/aws-labs/node_modules/@aws-sdk/core/dist-cjs/submodules/protocols/index.js:259:65)
+    at AwsJson1_0Protocol.deserializeResponse (~/Projects/aws-labs/node_modules/@smithy/core/dist-cjs/submodules/protocols/index.js:833:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async ~/Projects/aws-labs/node_modules/@smithy/core/dist-cjs/submodules/schema/index.js:23:24
+    at async ~/Projects/aws-labs/node_modules/@aws-sdk/lib-dynamodb/dist-cjs/index.js:116:34
+    at async ~/Projects/aws-labs/node_modules/@smithy/core/dist-cjs/index.js:118:20
+    at async ~/Projects/aws-labs/node_modules/@smithy/core/dist-cjs/submodules/retry/index.js:213:50
+    at async ~/Projects/aws-labs/node_modules/@aws-sdk/core/dist-cjs/submodules/client/index.js:33:26
+    at async file://~/Projects/aws-labs/06-dynamodb-keys-and-indexes/goal-3/find-applied.ts:33:15 {
+  '$fault': 'client',
+  '$retryable': undefined,
+  '$metadata': {
+    httpStatusCode: 400,
+    requestId: '<request-id>',
+    extendedRequestId: undefined,
+    cfId: undefined,
+    attempts: 1,
+    totalRetryDelay: 0
+  },
+  __type: 'com.amazon.coral.validate#ValidationException'
+}
+
+Node.js v26.10.0
+
+# 2026-12-22T13:04:52
+$ ~/Projects/aws-labs/06-dynamodb-keys-and-indexes/goal-3/find-applied.ts
+{
+  Items: [
+    {
+      postingId: 'p-057',
+      status: 'applied',
+      title: 'Node.js Developer',
+      postedAtPostingId: '2026-12-20#p-057',
+      postedAt: '2026-12-20',
+      company: 'initech',
+      description: 'Lorem ipsum... '
+    },
+    {
+      status: 'applied',
+      title: 'Node.js Developer',
+      postingId: 'p-021',
+      postedAtPostingId: '2026-12-18#p-021',
+      company: 'globex',
+      postedAt: '2026-12-18',
+      description: 'Lorem ipsum... '
+    },
+    {
+      postedAtPostingId: '2026-12-09#p-084',
+      postingId: 'p-084',
+      status: 'applied',
+      title: 'Senior Backend Engineer',
+      postedAt: '2026-12-09',
+      description: 'Lorem ipsum... ',
+      company: 'wayne'
+    },
+    {
+      postingId: 'p-048',
+      status: 'applied',
+      postedAtPostingId: '2026-12-07#p-048',
+      title: 'Senior Backend Engineer',
+      company: 'umbrella',
+      description: 'Lorem ipsum... ',
+      postedAt: '2026-12-07'
+    },
+    {
+      status: 'applied',
+      title: 'Senior Backend Engineer',
+      postedAtPostingId: '2026-12-05#p-012',
+      postedAt: '2026-12-05',
+      company: 'initech',
+      description: 'Lorem ipsum... ',
+      postingId: 'p-012'
+    },
+    {
+      postingId: 'p-075',
+      status: 'applied',
+      postedAt: '2026-11-26',
+      company: 'acme',
+      postedAtPostingId: '2026-11-26#p-075',
+      description: 'Lorem ipsum... ',
+      title: 'Full Stack Engineer'
+    },
+    {
+      postingId: 'p-039',
+      status: 'applied',
+      postedAt: '2026-11-24',
+      postedAtPostingId: '2026-11-24#p-039',
+      description: 'Lorem ipsum... ',
+      title: 'Full Stack Engineer',
+      company: 'wayne'
+    },
+    {
+      status: 'applied',
+      postingId: 'p-003',
+      postedAt: '2026-11-22',
+      postedAtPostingId: '2026-11-22#p-003',
+      company: 'umbrella',
+      description: 'Lorem ipsum... ',
+      title: 'Full Stack Engineer'
+    },
+    {
+      postingId: 'p-066',
+      status: 'applied',
+      postedAtPostingId: '2026-11-13#p-066',
+      company: 'globex',
+      title: 'Platform Engineer',
+      postedAt: '2026-11-13',
+      description: 'Lorem ipsum... '
+    },
+    {
+      postedAtPostingId: '2026-11-11#p-030',
+      status: 'applied',
+      postedAt: '2026-11-11',
+      company: 'acme',
+      title: 'Platform Engineer',
+      description: 'Lorem ipsum... ',
+      postingId: 'p-030'
+    },
+    {
+      postingId: 'p-093',
+      status: 'applied',
+      title: 'Node.js Developer',
+      postedAtPostingId: '2026-11-02#p-093',
+      postedAt: '2026-11-02',
+      company: 'umbrella',
+      description: 'Lorem ipsum... '
+    }
+  ],
+  Count: 11,
+  ScannedCount: 11,
+  ConsumedCapacity: { TableName: 'lab-postings', CapacityUnits: 1.5 },
+  '$metadata': {
+    httpStatusCode: 200,
+    requestId: '<request-id>',
+    extendedRequestId: undefined,
+    cfId: undefined,
+    attempts: 1,
+    totalRetryDelay: 0
+  }
+}
+
+# 2026-12-22T13:07:37
+$ AWS_PROFILE=lab aws dynamodb scan --table-name lab-postings --index-name status-postedAtPostingId --select COUNT --region eu-north-1
+{
+    "Count": 22,
+    "ScannedCount": 22,
+    "ConsumedCapacity": null
+}
+
+# 2026-12-22T13:09:13
+$ AWS_PROFILE=lab ~/Projects/aws-labs/06-dynamodb-keys-and-indexes/cleanup.sh
+deleted table lab-postings

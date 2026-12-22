@@ -1,0 +1,155 @@
+# Goal 2: Scan with a wrong filter value, then the right one, then with a projection
+# Raw output; IDs redacted, long descriptions cut. Times are UTC.
+
+# 2026-12-22T12:41:30
+$ ~/Projects/aws-labs/06-dynamodb-keys-and-indexes/goal-2/find-applied.ts
+{
+  Items: [],
+  Count: 0,
+  ScannedCount: 100,
+  ConsumedCapacity: { TableName: 'lab-postings', CapacityUnits: 13 },
+  '$metadata': {
+    httpStatusCode: 200,
+    requestId: '<request-id>',
+    extendedRequestId: undefined,
+    cfId: undefined,
+    attempts: 1,
+    totalRetryDelay: 0
+  }
+}
+
+# 2026-12-22T12:42:03
+$ ~/Projects/aws-labs/06-dynamodb-keys-and-indexes/goal-2/find-applied.ts
+{
+  Items: [
+    {
+      company: 'umbrella',
+      status: 'applied',
+      postedAt: '2026-11-02',
+      postingId: 'p-043',
+      description: 'Lorem ipsum... ',
+      title: 'Full Stack Engineer',
+      postedAtPostingId: '2026-11-02#p-043'
+    },
+    {
+      company: 'umbrella',
+      status: 'applied',
+      postedAt: '2026-11-02',
+      postingId: 'p-093',
+      description: 'Lorem ipsum... ',
+      title: 'Node.js Developer',
+      postedAtPostingId: '2026-11-02#p-093'
+    },
+    {
+      company: 'umbrella',
+      status: 'applied',
+      postedAt: '2026-11-12',
+      postingId: 'p-023',
+      description: 'Lorem ipsum... ',
+      title: 'Full Stack Engineer',
+      postedAtPostingId: '2026-11-12#p-023'
+    },
+    {
+      company: 'umbrella',
+      status: 'applied',
+      postedAt: '2026-11-12',
+      postingId: 'p-073',
+      description: 'Lorem ipsum... ',
+      title: 'Node.js Developer',
+      postedAtPostingId: '2026-11-12#p-073'
+    },
+    {
+      company: 'umbrella',
+      status: 'applied',
+      postedAt: '2026-11-22',
+      postingId: 'p-003',
+      description: 'Lorem ipsum... ',
+      title: 'Full Stack Engineer',
+      postedAtPostingId: '2026-11-22#p-003'
+    },
+    {
+      company: 'umbrella',
+      status: 'applied',
+      postedAt: '2026-11-22',
+      postingId: 'p-053',
+      description: 'Lorem ipsum... ',
+      title: 'Node.js Developer',
+      postedAtPostingId: '2026-11-22#p-053'
+    },
+    {
+      company: 'umbrella',
+      status: 'applied',
+      postedAt: '2026-12-02',
+      postingId: 'p-033',
+      description: 'Lorem ipsum... ',
+      title: 'Node.js Developer',
+      postedAtPostingId: '2026-12-02#p-033'
+    },
+    {
+      company: 'umbrella',
+      status: 'applied',
+      postedAt: '2026-12-02',
+      postingId: 'p-083',
+      description: 'Lorem ipsum... ',
+      title: 'Full Stack Engineer',
+      postedAtPostingId: '2026-12-02#p-083'
+    },
+    {
+      company: 'umbrella',
+      status: 'applied',
+      postedAt: '2026-12-12',
+      postingId: 'p-013',
+      description: 'Lorem ipsum... ',
+      title: 'Node.js Developer',
+      postedAtPostingId: '2026-12-12#p-013'
+    },
+    {
+      company: 'umbrella',
+      status: 'applied',
+      postedAt: '2026-12-12',
+      postingId: 'p-063',
+      description: 'Lorem ipsum... ',
+      title: 'Full Stack Engineer',
+      postedAtPostingId: '2026-12-12#p-063'
+    }
+  ],
+  Count: 10,
+  ScannedCount: 100,
+  ConsumedCapacity: { TableName: 'lab-postings', CapacityUnits: 13 },
+  '$metadata': {
+    httpStatusCode: 200,
+    requestId: '<request-id>',
+    extendedRequestId: undefined,
+    cfId: undefined,
+    attempts: 1,
+    totalRetryDelay: 0
+  }
+}
+
+# 2026-12-22T12:42:52
+$ ~/Projects/aws-labs/06-dynamodb-keys-and-indexes/goal-2/find-applied.ts
+{
+  Items: [
+    { postingId: 'p-043' },
+    { postingId: 'p-093' },
+    { postingId: 'p-023' },
+    { postingId: 'p-073' },
+    { postingId: 'p-003' },
+    { postingId: 'p-053' },
+    { postingId: 'p-033' },
+    { postingId: 'p-083' },
+    { postingId: 'p-013' },
+    { postingId: 'p-063' }
+  ],
+  Count: 10,
+  ScannedCount: 100,
+  ConsumedCapacity: { TableName: 'lab-postings', CapacityUnits: 13 },
+  '$metadata': {
+    httpStatusCode: 200,
+    requestId: '<request-id>',
+    extendedRequestId: undefined,
+    cfId: undefined,
+    attempts: 1,
+    totalRetryDelay: 0
+  }
+}

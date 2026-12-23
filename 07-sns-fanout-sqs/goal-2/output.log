@@ -1,0 +1,28 @@
+# Account ID, message, subscription and request IDs are redacted; the SNS envelope is cut to the useful fields.
+
+$ goal-2/allow-sns.ts
+{ '$metadata': { httpStatusCode: 200, requestId: '<request-id>', attempts: 1 } }
+
+$ goal-2/subscribe.ts
+{
+  SubscriptionArn: 'arn:aws:sns:eu-north-1:<account-id>:lab-orders-topic:<subscription-id>',
+  '$metadata': { httpStatusCode: 200, requestId: '<request-id>', attempts: 1 }
+}
+
+$ goal-2/publish.ts o-3 120
+{ orderId: 'o-3', total: 120 } <message-id-o-3>
+
+$ goal-2/publish.ts o-4 5000
+{ orderId: 'o-4', total: 5000 } <message-id-o-4>
+
+$ receive.ts lab-warehouse      # three runs, one message each
+1 message(s)
+"MessageId" : "<message-id-o-4>", "Message" : "{\"orderId\":\"o-4\",\"total\":5000}"
+1 message(s)
+"MessageId" : "<message-id-o-2>", "Message" : "{\"orderId\":\"o-2\",\"total\":120}"
+1 message(s)
+"MessageId" : "<message-id-o-3>", "Message" : "{\"orderId\":\"o-3\",\"total\":120}"
+
+$ receive.ts lab-big-orders     # the same MessageId as in lab-warehouse
+1 message(s)
+"MessageId" : "<message-id-o-4>", "Message" : "{\"orderId\":\"o-4\",\"total\":5000}"

@@ -1,0 +1,49 @@
+# Account ID, subscription ID and request IDs are redacted.
+
+$ node ./subscribe.ts        # first try
+InvalidParameterException: Invalid parameter: SQS endpoint ARN
+  httpStatusCode: 400, Code: 'InvalidParameter', Type: 'Sender'
+
+$ node ./subscribe.ts        # after the fix; 5 runs, the same SubscriptionArn every time
+{
+  SubscriptionArn: 'arn:aws:sns:eu-north-1:<account-id>:lab-orders-topic:<subscription-id>',
+  '$metadata': { httpStatusCode: 200, requestId: '<request-id>', attempts: 1 }
+}
+
+$ node ./publish.ts          # without await
+Promise { <pending> }
+
+$ node ./publish.ts          # no permission on the queue yet
+{
+  MessageId: '<message-id>',
+  '$metadata': { httpStatusCode: 200, requestId: '<request-id>', attempts: 1 }
+}
+
+$ ../receive.ts lab-warehouse   # after the publish, still no permission on the queue
+0 message(s)
+
+$ ./allow-sns.ts
+{ '$metadata': { httpStatusCode: 200, requestId: '<request-id>', attempts: 1 } }
+
+$ ../receive.ts lab-warehouse   # permission added, o-1 was published before it, nothing published since
+0 message(s)
+
+$ ./publish.ts                  # o-2
+{
+  MessageId: '<message-id>',
+  '$metadata': { httpStatusCode: 200, requestId: '<request-id>', attempts: 1 }
+}
+
+$ ../receive.ts lab-warehouse   # only o-2, o-1 never arrived
+1 message(s)
+{
+  "Type" : "Notification",
+  "MessageId" : "<message-id>",
+  "TopicArn" : "arn:aws:sns:eu-north-1:<account-id>:lab-orders-topic",
+  "Message" : "{\"orderId\":\"o-2\",\"total\":120}",
+  "Timestamp" : "2026-12-23T12:48:16.268Z",
+  "SignatureVersion" : "1",
+  "Signature" : "<signature>",
+  "SigningCertURL" : "https://sns.eu-north-1.amazonaws.com/<certificate>.pem",
+  "UnsubscribeURL" : "https://sns.eu-north-1.amazonaws.com/?Action=Unsubscribe&SubscriptionArn=<subscription-arn>"
+}

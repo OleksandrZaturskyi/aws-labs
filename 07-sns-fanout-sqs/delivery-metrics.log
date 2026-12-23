@@ -1,0 +1,14 @@
+$ ./delivery-metrics.sh      # local time, UTC+2; sums per 5 minutes
+NumberOfMessagesPublished
+2026-12-23T14:39:00+02:00	2.0     # o-1 twice, no permission on the queue
+2026-12-23T14:44:00+02:00	1.0     # o-2
+2026-12-23T14:54:00+02:00	2.0     # o-3 and o-4
+NumberOfNotificationsDelivered
+2026-12-23T14:44:00+02:00	1.0
+2026-12-23T14:54:00+02:00	3.0
+NumberOfNotificationsFailed
+2026-12-23T14:39:00+02:00	2.0
+2026-12-23T14:44:00+02:00	0.0
+2026-12-23T14:54:00+02:00	0.0
+NumberOfNotificationsFilteredOut-MessageBody
+2026-12-23T14:54:00+02:00	1.0

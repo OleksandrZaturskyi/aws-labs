@@ -11,6 +11,7 @@ Each folder is one lab: what I wanted to check, how I set it up, and what I actu
 | 04 | [SQS + Lambda + DynamoDB](04-sqs-lambda-dynamodb/) | visibility timeout, DLQ, partial batch response, idempotent writes |
 | 05 | [Secrets Manager vs Parameter Store](05-secrets-manager-vs-parameter-store/) | SecureString and KMS, AWS managed key policies (`kms:ViaService`), identity- vs resource-based deny, secret deletion and recovery window |
 | 06 | [DynamoDB keys and indexes](06-dynamodb-keys-and-indexes/) | primary key design, Query vs Scan, filter cost, global secondary index |
+| 07 | [SNS to SQS fan-out](07-sns-fanout-sqs/) | queue policy for SNS, client-side delivery errors, message body filter, SNS envelope |
 
 See [cheatsheets.md](cheatsheets.md) for the reading list.
 
